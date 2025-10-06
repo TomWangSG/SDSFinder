@@ -23,7 +23,7 @@
         <MudGrid>
             <MudItem xs="4">
                 <div class="label-font-size">Site</div>
-                <MudAutocomplete @bind-Value="@(site)"
+           @*      <MudAutocomplete @bind-Value="@(site)"
                                  T="CmSiteMaster"
                                  Required="true"
                                  Margin="@Margin.Dense"
@@ -34,7 +34,28 @@
                                  MaxItems="100"
                                  Clearable="true"
                                  ErrorText="Please choose a site"
+                                 AnchorOrigin="Origin.CenterCenter" /> *@
+
+                <MudAutocomplete T="CmSiteMaster"
+                                 @bind-Value="site"
+                                 Required="true"
+                                 Margin="@Margin.Dense"
+                                 Dense="true"
+                                 Variant="Variant.Filled"
+                                 SearchFunc="GetSites"
+                                 MinCharacters="0"
+                                 ToStringFunc="@(e => e is null
+                                                      ? string.Empty
+                                                      : (string.IsNullOrWhiteSpace(e.SiteName)
+                                                         ? e.SiteCode
+                                                         : $"{e.SiteCode} - {e.SiteName}"))"
+                                 MaxItems="100"
+                                 Clearable="true"
+                                 ErrorText="Please choose a site"
                                  AnchorOrigin="Origin.CenterCenter" />
+
+
+
             </MudItem>
             <MudItem xs="4">
                 <div class="label-font-size">Job Number</div>
